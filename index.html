@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Aashriya! 🎂👑</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --pink:#ffd6e8;
+    --pink-deep:#ff9ecf;
+    --lavender:#e6d9ff;
+    --lavender-deep:#c9aeff;
+    --mint:#d4f7e6;
+    --gold:#ffd166;
+    --plum:#6b4e9b;
+    --plum-dark:#4a3470;
+    --cream:#fffdf9;
+  }
+  *{box-sizing:border-box; margin:0; padding:0;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Quicksand', sans-serif;
+    background:linear-gradient(180deg,#cdb8ff 0%, #e3c9ff 25%, #ffd9ec 55%, #ffe8d6 100%);
+    color:var(--plum-dark);
+    overflow-x:hidden;
+    min-height:100vh;
+  }
+  .display{font-family:'Baloo 2', cursive;}
+
+  /* ---------- Confetti ---------- */
+  #confetti-canvas{
+    position:fixed; inset:0; width:100%; height:100%;
+    pointer-events:none; z-index:5;
+  }
+
+  /* ---------- Stars ---------- */
+  .stars{position:fixed; inset:0; z-index:0; pointer-events:none;}
+  .star{
+    position:absolute; width:6px; height:6px; background:#fff; border-radius:50%;
+    opacity:.8; animation:twinkle 2.4s ease-in-out infinite;
+  }
+  @keyframes twinkle{0%,100%{opacity:.2; transform:scale(.7);} 50%{opacity:1; transform:scale(1.3);}}
+
+  /* ---------- Hero ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:40px 20px 220px;
+    overflow:hidden;
+  }
+
+  .crown{
+    font-size:54px;
+    animation:bob 2.6s ease-in-out infinite, sparkleglow 1.8s ease-in-out infinite;
+    filter:drop-shadow(0 6px 10px rgba(255,209,102,.6));
+  }
+  @keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg);} 50%{transform:translateY(-10px) rotate(4deg);}}
+  @keyframes sparkleglow{0%,100%{filter:drop-shadow(0 0 6px rgba(255,209,102,.4));} 50%{filter:drop-shadow(0 0 22px rgba(255,209,102,.9));}}
+
+  .eyebrow{
+    margin-top:10px;
+    letter-spacing:.35em;
+    font-size:13px;
+    font-weight:700;
+    text-transform:uppercase;
+    color:var(--plum);
+    opacity:.75;
+  }
+
+  h1.title{
+    font-size:clamp(38px, 8vw, 78px);
+    line-height:1.05;
+    margin-top:8px;
+    color:var(--plum-dark);
+    text-shadow:2px 2px 0 #fff, 4px 4px 12px rgba(107,78,155,.25);
+  }
+
+  .name-wrap{position:relative; display:inline-block; margin-top:6px;}
+  .name{
+    font-size:clamp(42px, 10vw, 96px);
+    background:linear-gradient(90deg, #ff8fc7, #b98bff 45%, #ff9ecf 90%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color:transparent;
+    position:relative;
+    display:inline-block;
+  }
+  .sparkle{
+    position:absolute; font-size:22px;
+    animation:pop 1.6s ease-in-out infinite;
+    opacity:0;
+  }
+  .sparkle:nth-child(1){top:-10px; left:-10px; animation-delay:.1s;}
+  .sparkle:nth-child(2){top:-6px; right:-6px; animation-delay:.6s;}
+  .sparkle:nth-child(3){bottom:-14px; left:30%; animation-delay:1.1s;}
+  @keyframes pop{0%{opacity:0; transform:scale(.4) rotate(0deg);} 30%{opacity:1; transform:scale(1.1) rotate(20deg);} 60%{opacity:1;} 100%{opacity:0; transform:scale(.5) rotate(40deg);}}
+
+  .subtitle{
+    margin-top:18px;
+    font-size:clamp(16px, 3vw, 22px);
+    font-weight:600;
+    color:var(--plum);
+    max-width:480px;
+  }
+
+  .age-badge{
+    margin-top:26px;
+    width:110px; height:110px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, #fff, var(--gold) 60%, #ffb347 100%);
+    display:flex; align-items:center; justify-content:center;
+    font-family:'Baloo 2', cursive;
+    font-size:52px;
+    color:#7a4b00;
+    box-shadow:0 10px 30px rgba(255,180,60,.5), 0 0 0 8px rgba(255,255,255,.5);
+    animation:float 3.2s ease-in-out infinite;
+  }
+  @keyframes float{0%,100%{transform:translateY(0);} 50%{transform:translateY(-14px);}}
+
+  .scroll-cue{
+    position:absolute; bottom:34px; left:50%; transform:translateX(-50%);
+    font-size:14px; font-weight:700; color:var(--plum);
+    display:flex; flex-direction:column; align-items:center; gap:6px;
+    opacity:.75;
+  }
+  .scroll-cue .arrow{
+    width:14px; height:14px; border-right:3px solid var(--plum); border-bottom:3px solid var(--plum);
+    transform:rotate(45deg);
+    animation:downbounce 1.6s ease-in-out infinite;
+  }
+  @keyframes downbounce{0%,100%{transform:translate(0,0) rotate(45deg);} 50%{transform:translate(0,8px) rotate(45deg);}}
+
+  /* ---------- Balloons ---------- */
+  .balloon{
+    position:absolute; bottom:-160px; width:64px; height:80px; border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;
+    animation:rise linear infinite;
+    opacity:.95;
+  }
+  .balloon::after{
+    content:''; position:absolute; left:50%; top:100%; width:2px; height:60px;
+    background:rgba(107,78,155,.35); transform:translateX(-50%);
+  }
+  .balloon.b1{background:radial-gradient(circle at 30% 25%, #fff, var(--pink-deep)); left:6%; animation-duration:14s; animation-delay:0s;}
+  .balloon.b2{background:radial-gradient(circle at 30% 25%, #fff, var(--lavender-deep)); left:18%; animation-duration:17s; animation-delay:2s;}
+  .balloon.b3{background:radial-gradient(circle at 30% 25%, #fff, #9be3c9); left:80%; animation-duration:15s; animation-delay:1s;}
+  .balloon.b4{background:radial-gradient(circle at 30% 25%, #fff, var(--gold)); left:70%; animation-duration:19s; animation-delay:3.5s;}
+  .balloon.b5{background:radial-gradient(circle at 30% 25%, #fff, var(--pink-deep)); left:45%; animation-duration:16s; animation-delay:5s;}
+  .balloon.b6{background:radial-gradient(circle at 30% 25%, #fff, var(--lavender-deep)); left:90%; animation-duration:13s; animation-delay:4s;}
+  @keyframes rise{
+    0%{transform:translateY(0) translateX(0) rotate(-4deg);}
+    50%{transform:translateY(-60vh) translateX(20px) rotate(4deg);}
+    100%{transform:translateY(-125vh) translateX(-15px) rotate(-4deg);}
+  }
+
+  /* ---------- Castle silhouette ---------- */
+  .castle{
+    position:absolute; bottom:0; left:0; width:100%;
+    height:150px;
+    z-index:1;
+    pointer-events:none;
+  }
+
+  /* ---------- Sections ---------- */
+  section{
+    position:relative; z-index:2;
+    padding:70px 20px;
+    max-width:900px; margin:0 auto;
+  }
+
+  .card{
+    background:rgba(255,253,249,.85);
+    backdrop-filter:blur(6px);
+    border-radius:32px;
+    padding:44px 32px;
+    box-shadow:0 20px 50px rgba(107,78,155,.18);
+    border:3px solid #fff;
+    position:relative;
+  }
+
+  .section-title{
+    font-size:clamp(28px,5vw,40px);
+    text-align:center;
+    color:var(--plum-dark);
+    margin-bottom:8px;
+  }
+  .section-sub{
+    text-align:center; font-weight:600; color:var(--plum); opacity:.7; margin-bottom:30px;
+  }
+
+  .message p{
+    font-size:clamp(17px,2.4vw,20px);
+    line-height:1.85;
+    margin-bottom:16px;
+    color:#5b4478;
+  }
+  .signoff{
+    margin-top:22px; text-align:right; font-family:'Baloo 2',cursive;
+    font-size:24px; color:var(--pink-deep);
+  }
+
+  /* ---------- Gallery ---------- */
+  .gallery{
+    display:flex; flex-wrap:wrap; gap:26px; justify-content:center; margin-top:10px;
+  }
+  .polaroid{
+    background:#fff; padding:14px 14px 46px; border-radius:10px;
+    box-shadow:0 14px 30px rgba(107,78,155,.25);
+    width:220px;
+    transition:transform .35s ease, box-shadow .35s ease;
+    position:relative;
+  }
+  .polaroid:nth-child(1){transform:rotate(-6deg);}
+  .polaroid:nth-child(2){transform:rotate(4deg);}
+  .polaroid:nth-child(3){transform:rotate(-3deg);}
+  .polaroid:hover{transform:rotate(0deg) scale(1.06); box-shadow:0 22px 40px rgba(107,78,155,.35); z-index:3;}
+  .polaroid img{
+    width:100%; height:220px; object-fit:cover; border-radius:4px; display:block;
+    background:linear-gradient(135deg,var(--lavender),var(--pink));
+  }
+  .polaroid .cap{
+    position:absolute; bottom:12px; left:0; right:0; text-align:center;
+    font-family:'Baloo 2',cursive; font-size:16px; color:var(--plum);
+  }
+  .placeholder-note{
+    display:flex; align-items:center; justify-content:center; height:220px;
+    color:#b7a4d6; font-size:13px; text-align:center; padding:10px; font-weight:600;
+  }
+
+  /* ---------- Cake ---------- */
+  .cake-wrap{
+    display:flex; flex-direction:column; align-items:center; gap:24px;
+  }
+  .cake{
+    cursor:pointer; user-select:none; text-align:center;
+  }
+  .candles{
+    display:flex; gap:10px; justify-content:center; margin-bottom:-6px;
+  }
+  .candle{
+    width:8px; height:34px; background:linear-gradient(#fff,var(--gold)); border-radius:3px;
+    position:relative;
+  }
+  .flame{
+    position:absolute; top:-16px; left:50%; transform:translateX(-50%);
+    width:10px; height:16px; border-radius:50% 50% 50% 50% / 65% 65% 35% 35%;
+    background:radial-gradient(circle at 50% 70%, #fff9c4, #ff7a3d 70%, #ff3d00);
+    animation:flicker 1s ease-in-out infinite;
+    transform-origin:bottom center;
+  }
+  @keyframes flicker{0%,100%{transform:translateX(-50%) scale(1) rotate(-3deg);} 50%{transform:translateX(-50%) scale(1.12) rotate(3deg);}}
+  .flame.out{display:none;}
+  .tiers{
+    width:200px;
+  }
+  .tier{
+    height:46px; border-radius:10px; margin-top:-6px;
+    box-shadow:inset 0 -6px 10px rgba(0,0,0,.08);
+  }
+  .tier1{width:120px; margin:0 auto; background:linear-gradient(#fff0f7,var(--pink-deep));}
+  .tier2{width:160px; margin:0 auto; background:linear-gradient(#f3ecff,var(--lavender-deep));}
+  .tier3{width:200px; margin:0 auto; background:linear-gradient(#fff6e5,var(--gold)); border-radius:10px 10px 20px 20px;}
+  .cake-hint{
+    font-weight:700; color:var(--plum); font-size:14px; opacity:.75;
+  }
+
+  footer{
+    position:relative; z-index:2;
+    text-align:center; padding:50px 20px 60px;
+    font-size:14px; color:var(--plum); opacity:.75; font-weight:600;
+  }
+
+  @media (max-width:600px){
+    .hero{padding-bottom:170px;}
+    .balloon{width:48px; height:60px;}
+  }
+</style>
+</head>
+<body>
+
+<div class="stars" id="stars"></div>
+<canvas id="confetti-canvas"></canvas>
+
+<!-- ===================== HERO ===================== -->
+<div class="hero">
+  <div class="balloon b1"></div>
+  <div class="balloon b2"></div>
+  <div class="balloon b3"></div>
+  <div class="balloon b4"></div>
+  <div class="balloon b5"></div>
+  <div class="balloon b6"></div>
+
+  <div class="crown">👑</div>
+  <div class="eyebrow">A very special day for</div>
+  <h1 class="title display">Happy Birthday</h1>
+  <div class="name-wrap">
+    <span class="name display">Aashriya</span>
+    <span class="sparkle">✨</span>
+    <span class="sparkle">💫</span>
+    <span class="sparkle">⭐</span>
+  </div>
+  <p class="subtitle">Our little princess is turning a whole year more magical! 🎀</p>
+
+  <div class="age-badge">9</div>
+
+  <div class="scroll-cue">
+    scroll down
+    <div class="arrow"></div>
+  </div>
+
+  <svg class="castle" viewBox="0 0 1200 150" preserveAspectRatio="none">
+    <path fill="#c9aeff" opacity="0.55" d="M0,150 L0,90 L40,90 L40,60 L60,60 L60,90 L100,90 L100,40 L120,40 L120,20 L140,40 L140,90 L180,90 L180,60 L200,60 L200,90 L260,90 L260,70 L280,70 L280,90 L400,90 L400,50 L420,50 L420,25 L440,50 L440,90 L520,90 L520,60 L545,60 L545,90 L650,90 L650,70 L670,70 L670,90 L760,90 L760,45 L780,45 L780,20 L800,45 L800,90 L900,90 L900,60 L925,60 L925,90 L1020,90 L1020,70 L1040,70 L1040,90 L1090,90 L1090,55 L1110,55 L1110,30 L1130,55 L1130,90 L1200,90 L1200,150 Z"/>
+  </svg>
+</div>
+
+<!-- ===================== MESSAGE ===================== -->
+<section id="message">
+  <div class="card message">
+    <h2 class="section-title display">A little note for you 💌</h2>
+    <p class="section-sub">from all of us who love you</p>
+    <p>My dearest Aashriya,</p>
+    <p>Happy 9th Birthday to the brightest, giggliest little star in our family! ✨ Watching you grow, dance, laugh at your own jokes, and light up every room you walk into has been one of the best parts of our lives.</p>
+    <p>May this year bring you endless storybooks, sweet treats, new adventures, and every single thing that makes your heart happy. Keep being your wonderfully curious, kind, and sparkly self — the world is lucky to have you in it. 👑</p>
+    <p>We hope your day is as special and magical as you are!</p>
+
+
+    <br>
+    <br>
+    <br>
+    <p>🎂🎉 जन्मदिनको धेरै धेरै शुभकामना मेरी प्यारी साली नानी! ❤️
+    सधैं यसरी नै हाँस्दै, खेल्दै र रमाउँदै बस्नु। 🥰
+    तिम्रा सबै साना-साना सपना पूरा होऊन्, पढाइमा धेरै राम्रो गर्दै अगाडि बढ्नु। 📚✨
+    भगवानले सधैं खुशी, स्वास्थ्य र माया दिऊन्। 🎈🎁
+    Happy Birthday, Nani! 🥳🎂❤️</p>
+    <div class="signoff">With so much love 💕</div>
+  </div>
+</section>
+
+<!-- ===================== GALLERY ===================== -->
+<section id="gallery">
+  <h2 class="section-title display">Our Favorite Memories 📸</h2>
+  <p class="section-sub">a few moments with our birthday girl</p>
+  <div class="gallery">
+    <div class="polaroid">
+      <img src="/Image/image.jpeg" alt="Aashriya photo 1" onerror="this.parentElement.querySelector('.cap').style.display='none'; this.style.display='none'; this.parentElement.querySelector('.placeholder-note').style.display='flex';">
+      <div class="placeholder-note" style="display:none;">Add img1.png next to this file 💜</div>
+      <div class="cap">so cute! 🥰</div>
+    </div>
+    <div class="polaroid">
+      <img src="/Image/IMG_0058.jpg" alt="Aashriya photo 2" onerror="this.parentElement.querySelector('.cap').style.display='none'; this.style.display='none'; this.parentElement.querySelector('.placeholder-note').style.display='flex';">
+      <div class="placeholder-note" style="display:none;">Add img2.png next to this file 💜</div>
+      <div class="cap">best smile 😄</div>
+    </div>
+    <div class="polaroid">
+      <img src="/Image/IMG_0079.jpg" alt="Aashriya photo 3" onerror="this.parentElement.querySelector('.cap').style.display='none'; this.style.display='none'; this.parentElement.querySelector('.placeholder-note').style.display='flex';">
+      <div class="placeholder-note" style="display:none;">Add img3.png next to this file 💜</div>
+      <div class="cap">little star ⭐</div>
+    </div>
+        <div class="polaroid">
+      <img src="/Image/IMG_0080.jpg" alt="Aashriya photo 3" onerror="this.parentElement.querySelector('.cap').style.display='none'; this.style.display='none'; this.parentElement.querySelector('.placeholder-note').style.display='flex';">
+      <div class="placeholder-note" style="display:none;">Add img3.png next to this file 💜</div>
+      <div class="cap">little star ⭐</div>
+    </div>
+        <div class="polaroid">
+      <img src="/Image/IMG_0180.jpg" alt="Aashriya photo 3" onerror="this.parentElement.querySelector('.cap').style.display='none'; this.style.display='none'; this.parentElement.querySelector('.placeholder-note').style.display='flex';">
+      <div class="placeholder-note" style="display:none;">Add img3.png next to this file 💜</div>
+      <div class="cap">little star ⭐</div>
+    </div>
+        <div class="polaroid">
+      <img src="/Image/IMG_0206.jpg" alt="Aashriya photo 3" onerror="this.parentElement.querySelector('.cap').style.display='none'; this.style.display='none'; this.parentElement.querySelector('.placeholder-note').style.display='flex';">
+      <div class="placeholder-note" style="display:none;">Add img3.png next to this file 💜</div>
+      <div class="cap">little star ⭐</div>
+    </div>
+        <div class="polaroid">
+      <img src="/Image/IMG_0922.jpg" alt="Aashriya photo 3" onerror="this.parentElement.querySelector('.cap').style.display='none'; this.style.display='none'; this.parentElement.querySelector('.placeholder-note').style.display='flex';">
+      <div class="placeholder-note" style="display:none;">Add img3.png next to this file 💜</div>
+      <div class="cap">little star ⭐</div>
+    </div>
+        <div class="polaroid">
+      <img src="/Image/IMG_1589.jpg" alt="Aashriya photo 3" onerror="this.parentElement.querySelector('.cap').style.display='none'; this.style.display='none'; this.parentElement.querySelector('.placeholder-note').style.display='flex';">
+      <div class="placeholder-note" style="display:none;">Add img3.png next to this file 💜</div>
+      <div class="cap">little star ⭐</div>
+    </div>
+        <div class="polaroid">
+      <img src="/Image/IMG_1593.jpg" alt="Aashriya photo 3" onerror="this.parentElement.querySelector('.cap').style.display='none'; this.style.display='none'; this.parentElement.querySelector('.placeholder-note').style.display='flex';">
+      <div class="placeholder-note" style="display:none;">Add img3.png next to this file 💜</div>
+      <div class="cap">little star ⭐</div>
+    </div>
+        <div class="polaroid">
+      <img src="/Image/IMG_3348.JPEG" alt="Aashriya photo 3" onerror="this.parentElement.querySelector('.cap').style.display='none'; this.style.display='none'; this.parentElement.querySelector('.placeholder-note').style.display='flex';">
+      <div class="placeholder-note" style="display:none;">Add img3.png next to this file 💜</div>
+      <div class="cap">little star ⭐</div>
+    </div>
+        <div class="polaroid">
+      <img src="/Image/WhatsApp Image 2026-08-11 at 5.24.55 PM.jpeg" alt="Aashriya photo 3" onerror="this.parentElement.querySelector('.cap').style.display='none'; this.style.display='none'; this.parentElement.querySelector('.placeholder-note').style.display='flex';">
+      <div class="placeholder-note" style="display:none;">Add img3.png next to this file 💜</div>
+      <div class="cap">little star ⭐</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== CAKE ===================== -->
+<section id="cake-section">
+  <div class="card cake-wrap">
+    <h2 class="section-title display">Make a Wish! 🎂</h2>
+    <p class="section-sub">tap the cake to blow out the candles</p>
+    <div class="cake" id="cakeBtn">
+      <div class="candles">
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+        <div class="candle"><div class="flame"></div></div>
+      </div>
+      <div class="tiers">
+        <div class="tier tier1"></div>
+        <div class="tier tier2"></div>
+        <div class="tier tier3"></div>
+      </div>
+    </div>
+    <div class="cake-hint">👆 tap / click the cake</div>
+  </div>
+</section>
+
+<footer>
+  Made with 💜 for Aashriya's 9th Birthday
+</footer>
+
+<script>
+  // ----- Twinkling stars -----
+  const starsWrap = document.getElementById('stars');
+  for(let i=0;i<40;i++){
+    const s = document.createElement('div');
+    s.className='star';
+    s.style.left = Math.random()*100+'%';
+    s.style.top = Math.random()*55+'%';
+    s.style.animationDelay = (Math.random()*3)+'s';
+    s.style.opacity = Math.random()*0.6+0.3;
+    starsWrap.appendChild(s);
+  }
+
+  // ----- Confetti -----
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  function resize(){canvas.width = window.innerWidth; canvas.height = window.innerHeight;}
+  resize();
+  window.addEventListener('resize', resize);
+
+  const colors = ['#ff9ecf','#c9aeff','#ffd166','#9be3c9','#ff8fc7','#b98bff'];
+  let particles = [];
+
+  function spawnConfetti(count, originX, originY){
+    for(let i=0;i<count;i++){
+      particles.push({
+        x: originX !== undefined ? originX : Math.random()*canvas.width,
+        y: originY !== undefined ? originY : -20,
+        vx: (Math.random()-0.5)*6,
+        vy: Math.random()*3+2,
+        size: Math.random()*8+4,
+        color: colors[Math.floor(Math.random()*colors.length)],
+        rot: Math.random()*360,
+        vr: (Math.random()-0.5)*10,
+        shape: Math.random()>0.5 ? 'circle':'rect',
+        life: 0,
+        maxLife: 400+Math.random()*200
+      });
+    }
+  }
+
+  function animate(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.02;
+      p.rot += p.vr;
+      p.life++;
+      ctx.save();
+      ctx.translate(p.x,p.y);
+      ctx.rotate(p.rot*Math.PI/180);
+      ctx.fillStyle = p.color;
+      ctx.globalAlpha = Math.max(0, 1 - p.life/p.maxLife);
+      if(p.shape==='circle'){
+        ctx.beginPath();
+        ctx.arc(0,0,p.size/2,0,Math.PI*2);
+        ctx.fill();
+      } else {
+        ctx.fillRect(-p.size/2,-p.size/4,p.size,p.size/2);
+      }
+      ctx.restore();
+    });
+    particles = particles.filter(p=>p.life < p.maxLife && p.y < canvas.height+40);
+    requestAnimationFrame(animate);
+  }
+  animate();
+
+  // gentle ambient confetti trickle
+  setInterval(()=>{ spawnConfetti(3); }, 700);
+  // big initial burst
+  spawnConfetti(120);
+
+  // ----- Cake interaction -----
+  const cakeBtn = document.getElementById('cakeBtn');
+  let blown = false;
+  cakeBtn.addEventListener('click', (e)=>{
+    if(blown) return;
+    blown = true;
+    document.querySelectorAll('.flame').forEach(f=> f.classList.add('out'));
+    const rect = cakeBtn.getBoundingClientRect();
+    spawnConfetti(220, rect.left+rect.width/2, rect.top);
+    setTimeout(()=>{
+      document.querySelectorAll('.flame').forEach(f=> f.classList.remove('out'));
+      blown = false;
+    }, 4000);
+  });
+</script>
+
+</body>
+</html>
